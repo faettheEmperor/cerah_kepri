@@ -654,12 +654,17 @@ window.setTimeout(() => document.getElementById('cerah-splash')?.classList.add('
         }
     }
 
-    const regionsUrl = @json($regionsEndpoint);
-    const currentWeatherUrl = @json(url('/api/weather/current'));
-    const mapWeatherUrl = @json(url('/api/weather/map'));
-    const mapBoundaryUrl = @json(url('/api/weather/boundaries'));
-    const refreshUrl = @json(url('/api/weather/refresh'));
-    const newsUrl = @json(url('/api/news'));
+  const apiPath = (value) => {
+    const url = new URL(value, window.location.origin);
+    return url.pathname + url.search;
+};
+
+const regionsUrl = apiPath(@json($regionsEndpoint));
+const currentWeatherUrl = '/api/weather/current';
+const mapWeatherUrl = '/api/weather/map';
+const mapBoundaryUrl = '/api/weather/boundaries';
+const refreshUrl = '/api/weather/refresh';
+const newsUrl = '/api/news';
     const provinceCode = '21';
     const cityCode = '21.72';
     const locationToggle = document.getElementById('location-toggle');
@@ -2247,7 +2252,7 @@ function renderDays(history) {
     }
 
     async function loadClimateForSelectedRegion(region) {
-        const climateEndpoint = @json(url('/api/climate/summary'));
+        const climateEndpoint = '/api/climate/summary';
         const days = Number(document.getElementById('climate-range').value || 30);
         const cacheKey = `${region.code}:${days}`;
         climateRequestController?.abort();
